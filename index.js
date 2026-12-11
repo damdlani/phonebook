@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
 const morgan = require("morgan");
+app.use(express.static("dist"));
+
 app.use(express.json());
 // log like "tiny", plus the request body for POST
 app.use(
@@ -108,6 +110,7 @@ app.get("/info", (request, response) => {
 });
 
 const PORT = process.env.PORT || 3001;
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
